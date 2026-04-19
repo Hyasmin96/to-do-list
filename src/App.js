@@ -1,25 +1,59 @@
-import logo from './logo.svg';
-import './App.css';
+import './App.scss';
+import { useState } from 'react';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import Item from './Components/Item/Item';
+import FormTaskAndGoal from './Components/Form/Form';
+import Menu from './Components/Menu/Menu';
+import Row from 'react-bootstrap/Row'; 
+import Col from 'react-bootstrap/Col'; 
+import Container from 'react-bootstrap/Container';
+import AddingMobileButton from './Components/AddingMobileButton/AddingMobileButton';
+import Modal from 'react-bootstrap/Modal';
 
 function App() {
+  const [showModal, setShowModal] = useState(false)
+  const handleOpenModal = () => setShowModal(true)
+  const handleCloseModal = () => setShowModal(false)
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+     <div className="App">
+      <Menu />
+
+      <Container>
+        <Row>
+          <Col className="d-none d-md-block">
+            <FormTaskAndGoal />
+          </Col>
+
+          <Col>
+              <div className="d-md-none overlapping-div" onClick={handleOpenModal}>
+                <AddingMobileButton />
+              </div>
+            <Row>
+              <div className="scrolling">
+                <Item />
+                <Item />
+                <Item />
+                <Item />
+                <Item />
+                <Item />
+                <Item />
+              </div>
+            </Row>
+          </Col>
+        </Row>
+      </Container>
+      <Modal show={showModal} onHide={handleCloseModal} centered>
+        <Modal.Header closeButton>
+          <Modal.Title>Agregar tarea</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <FormTaskAndGoal onAdd={handleCloseModal} />
+        </Modal.Body>
+      </Modal>
     </div>
   );
 }
+
 
 export default App;
