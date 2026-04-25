@@ -1,27 +1,45 @@
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import './Item.scss';
+import { useDispatch } from 'react-redux';
+import { removeTodo } from '../../reducers/todoSlice';
+import { removeGoal } from '../../reducers/goalsSlice'
 
-function Item() {
+function Item({ name, description, dueDate, index, type }) {
+  const dispatch = useDispatch();
+
+  const handleDelete = () => {
+    if (type === 'tasks') {
+      dispatch(removeTodo(index));
+    } else {
+      dispatch(removeGoal(index));
+    }
+  };
+
   return (
     <Card > 
       <Card.Body>
-        <Card.Title>Meta 1</Card.Title>
+        <Card.Title>{name}</Card.Title>
+
         <Card.Text className="fw-bold">
           Descripción
         </Card.Text>
         <Card.Text>
-          Descripción 1
+          {description}
         </Card.Text>
+        
         <Card.Text className='fw-bold'>
           Fecha de Vencimiento
         </Card.Text>
          <Card.Text>
-          18/05/2026
+          {dueDate}
         </Card.Text>
         </Card.Body>
       <Card.Body>
-        <Button>Eliminar</Button>
+        <Button>Editar</Button>
+        <Button onClick={handleDelete}>
+          Eliminar
+        </Button>
       </Card.Body>
     </Card>
   );

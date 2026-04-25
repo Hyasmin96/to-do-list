@@ -1,5 +1,4 @@
 import './App.scss';
-import { useState } from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Item from './Components/Item/Item';
 import FormTaskAndGoal from './Components/Form/Form';
@@ -8,15 +7,15 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col'; 
 import Container from 'react-bootstrap/Container';
 import AddingMobileButton from './Components/AddingMobileButton/AddingMobileButton';
-import Modal from 'react-bootstrap/Modal';
+import { useSelector } from 'react-redux';
 
 function App() {
-  const [showModal, setShowModal] = useState(false)
-  const handleOpenModal = () => setShowModal(true)
-  const handleCloseModal = () => setShowModal(false)
-
+  const menu = useSelector((state) => state.menu.value);
+  const todos = useSelector((state) => state.todos.value);
+  const goals = useSelector((state) => state.goal.value);
+  
   return (
-     <div className="App">
+    <div className="App">
       <Menu />
 
       <Container>
@@ -26,34 +25,32 @@ function App() {
           </Col>
 
           <Col>
-              <div className="d-md-none overlapping-div" onClick={handleOpenModal}>
-                <AddingMobileButton />
-              </div>
-            <Row>
-              <div className="scrolling">
-                <Item />
-                <Item />
-                <Item />
-                <Item />
-                <Item />
-                <Item />
-                <Item />
+            
+            <Row className="d-md-none">
+              <div className="bg-transparent overlapping-div">
+                <AddingMobileButton className="float-left" />
               </div>
             </Row>
+
+            <Row>
+              <div className="scrolling">
+                {(menu === 'tasks' ? todos : goals).map((item, index) => (
+                <Item
+                  key={index}
+                  index={index}
+                  name={item.name}
+                  description={item.description}
+                  dueDate={item.dueDate}
+                  type={menu}/>
+                  ))}
+              </div>
+            </Row>
+
           </Col>
         </Row>
       </Container>
-      <Modal show={showModal} onHide={handleCloseModal} centered>
-        <Modal.Header closeButton>
-          <Modal.Title>Agregar tarea</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          <FormTaskAndGoal onAdd={handleCloseModal} />
-        </Modal.Body>
-      </Modal>
     </div>
   );
 }
-
 
 export default App;
