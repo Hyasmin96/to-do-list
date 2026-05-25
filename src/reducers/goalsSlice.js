@@ -3,24 +3,27 @@ import { createSlice } from "@reduxjs/toolkit";
 export const goalSlice = createSlice({
     name: 'goal',
     initialState: {
-        value: [{
-            name: 'Completar todos los cursos del TDS',
-            description: 'Ganar todos los cursos',
-            dueDate: '2026-12-31'
-        }]
+        value: []
     },
-    reducers:{
-        addGoal: (state, action)=>{
-            state.value.push(action.payload)
-        },
-        removeGoal: (state, action)=>{
-            state.value = state.value.filter(
-                (todo, index) => index !== action.payload
-            )
-        }
-    }
-})
+    reducers: {
 
-export const { addGoal, removeGoal }= goalSlice.actions;
+        setGoals: (state, action) => {
+            state.value = action.payload;
+        },
+
+        addGoal: (state, action) => {
+            state.value.push(action.payload);
+        },
+
+        removeGoal: (state, action) => {
+            state.value = state.value.filter(
+                (goal) => goal.id !== action.payload
+            );
+        }
+
+    }
+});
+
+export const { setGoals, addGoal, removeGoal } = goalSlice.actions;
 
 export default goalSlice.reducer;
